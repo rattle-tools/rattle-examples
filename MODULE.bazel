@@ -1,0 +1,4 @@
+module(name = "rattle_examples")
+
+# Resolved by --override_module=rattle=<toolchain>/rattle, written by setup-rattle or the toolchain's bazelrc.
+bazel_dep(name = "rattle")

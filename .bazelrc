@@ -1,0 +1,2 @@
+# Toolchain location comes from --override_module (see README); keep local overrides out of git.
+try-import %workspace%/user.bazelrc

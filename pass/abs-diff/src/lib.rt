@@ -1,0 +1,8 @@
+//! Subtraction needs `y <= x`. Each branch of the `if` provides it, so no precondition is needed.
+
+#[total]
+pub fn abs_diff(x: u8, y: u8) -> u8
+    ensures { x ≤ y → result + x ≡ y }
+{
+    if x < y { y - x } else { x - y }
+}

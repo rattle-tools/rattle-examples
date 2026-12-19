@@ -1,0 +1,9 @@
+//! A bug the proof catches: the upper branch returns `hi + 1` in a case where that is not allowed.
+
+#[total]
+pub fn clamp(x: u8, lo: u8, hi: u8) -> u8
+    requires { lo ≤ hi × hi < 255 }
+    ensures { lo ≤ result × result ≤ hi }
+{
+    if x < lo { lo } else if x > hi { hi + 1 } else { x }
+}

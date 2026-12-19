@@ -1,0 +1,9 @@
+//! The precondition lets the compiler prove that `x + y` cannot overflow a u8.
+
+#[total]
+pub fn add(x: u8, y: u8) -> u8
+    requires { x + y < 256 }
+    ensures { result ≡ x + y }
+{
+    x + y
+}

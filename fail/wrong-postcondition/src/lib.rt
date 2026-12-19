@@ -1,0 +1,9 @@
+//! The code is fine but the contract is false: `x + y` is not `x + y + 1`.
+
+#[total]
+pub fn add(x: u8, y: u8) -> u8
+    requires { x + y < 256 }
+    ensures { result ≡ x + y + 1 }
+{
+    x + y
+}

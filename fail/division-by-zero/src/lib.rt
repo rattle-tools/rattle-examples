@@ -1,0 +1,8 @@
+//! Division needs a proof that the divisor is not zero.
+
+#[total]
+pub fn div(x: u8, y: u8) -> u8
+    ensures { result ≡ x / y }
+{
+    x / y
+}

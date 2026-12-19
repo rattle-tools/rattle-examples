@@ -1,0 +1,8 @@
+//! A function whose contract names a specification defined in specs/Lib.antt.
+
+#[total]
+pub fn max(x: u8, y: u8) -> u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x < y { y } else { x }
+}
