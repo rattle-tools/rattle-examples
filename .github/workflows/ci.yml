@@ -14,4 +14,6 @@ jobs:
       - uses: rattle-tools/setup-rattle@v1
         with:
           version: '0.1.0'
+      - name: Lint the checker
+        run: shellcheck -x -S warning scripts/check.sh
       - run: scripts/check.sh

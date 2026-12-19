@@ -3,7 +3,7 @@
 # fail/ must be rejected, and for the reason named in their EXPECT_GOAL file. Proofs are never skipped.
 # Usage: scripts/check.sh      (needs `bazel` and a Rattle toolchain configured, e.g. via setup-rattle)
 set -uo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 1
 failures=0
 ok()  { printf 'PASS %s\n' "$*"; }
 bad() { printf 'FAIL %s\n' "$*"; failures=$((failures + 1)); }
@@ -27,7 +27,7 @@ for dir in fail/*/; do
     bad "fail/$name unexpectedly built (proof checking not effective)"
   elif ! grep -q "has goals that its tactic doesn't prove" "$log"; then
     bad "fail/$name failed, but not on an unproved goal"; tail -20 "$log"
-  elif ! grep -Eq "goal $goal[ ,]" "$log"; then
+  elif ! grep -Eq "goal ${goal}[ ,]" "$log"; then
     bad "fail/$name failed on a different goal than '$goal'"; grep -E "^\s+goal " "$log"
   else
     ok "fail/$name rejected on goal '$goal'"
