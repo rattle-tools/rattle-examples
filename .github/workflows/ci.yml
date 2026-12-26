@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: rattle-tools/setup-rattle@04c1b83591a5d5435658aaa8b92043b7b97a53cb # v1
+      - uses: rattle-tools/setup-rattle@d5a03439d1a164d01f1c1e18240df91b64705531 # v1
         with:
           version: '0.1.0'
       - name: Lint the checker
